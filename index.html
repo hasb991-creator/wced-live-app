@@ -8,9 +8,13 @@
     <meta name="keywords" content="WCED LIVE, تحميل WCED LIVE, تطبيق بث مباشر, مباريات اليوم, قنوات مشفرة مجانا">
     <meta name="author" content="WCED LIVE Team">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e50914'/%3E%3Cpolygon points='24,18 24,46 48,32' fill='%23ffffff'/%3E%3C/svg%3E">
+    <meta property="og:title" content="WCED LIVE | تحميل التطبيق الأصلي 2026">
+    <meta property="og:description" content="حمل الآن تطبيق WCED LIVE الإصدار الأحدث. استمتع بمشاهدة القنوات الرياضية والترفيهية بجودة عالية بدون تقطيع.">
+    <meta property="og:image" content="logo.jpg">
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="apple-touch-icon" href="logo.jpg">
 
-    <meta name="theme-color" content="#e50914">
+    <meta name="theme-color" content="#00e5ff">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,11 +26,11 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#e50914',
-                        primaryHover: '#b30710',
+                        primary: 'rgb(var(--primary-rgb) / <alpha-value>)',
+                        primaryHover: '#00b8d4',
                         darkBg: '#000000',
-                        darkSurface: '#121212',
-                        lightBg: '#f8fafc',
+                        darkSurface: '#0b1014',
+                        lightBg: '#f4fbfd',
                         lightSurface: '#ffffff'
                     },
                     fontFamily: { tajawal: ['Tajawal', 'sans-serif'] },
@@ -38,38 +42,45 @@
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        :root {
+            --primary-rgb: 0 155 178;
+        }
+        .dark {
+            --primary-rgb: 0 229 255;
+        }
+
         body { font-family: 'Tajawal', sans-serif; overflow-x: hidden; transition: background-color 0.3s ease, color 0.3s ease; }
         html { scroll-behavior: smooth; }
 
         #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-        .dark #bg-canvas { opacity: 0.8; }
-        html:not(.dark) #bg-canvas { opacity: 0.15; }
+        .dark #bg-canvas { opacity: 0.85; }
+        html:not(.dark) #bg-canvas { opacity: 0.18; }
 
         @keyframes pulseFade { 0%, 100% { opacity: 0.4; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.05); } }
         .animate-pulse-fade { animation: pulseFade 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
         ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; } ::-webkit-scrollbar-thumb:hover { background: #e50914; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; } ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
 
-        .btn-prime { background: linear-gradient(135deg, #e50914 0%, #b30710 100%); color: #ffffff; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; border: none; z-index: 10; }
-        .btn-prime::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: inherit; border-radius: inherit; z-index: -1; opacity: 0; transition: all 0.4s; box-shadow: 0 0 20px 5px rgba(229, 9, 20, 0.6); }
-        .btn-prime:hover { transform: translateY(-4px) scale(1.03); color: #ffffff; }
+        .btn-prime { background: linear-gradient(135deg, #00e5ff 0%, #00b8d4 100%); color: #000000; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; border: none; z-index: 10; }
+        .btn-prime::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: inherit; border-radius: inherit; z-index: -1; opacity: 0; transition: all 0.4s; box-shadow: 0 0 22px 5px rgba(0, 229, 255, 0.55); }
+        .btn-prime:hover { transform: translateY(-4px) scale(1.03); color: #000000; }
         .btn-prime:hover::after { opacity: 1; }
 
         .interactive-card { transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
-        .interactive-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px -5px rgba(229, 9, 20, 0.15); border-color: rgba(229, 9, 20, 0.4) !important; }
+        .interactive-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px -5px rgba(0, 229, 255, 0.18); border-color: rgba(0, 229, 255, 0.45) !important; }
 
-        .glass-header { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0, 0, 0, 0.05); transition: all 0.5s ease; }
-        .dark .glass-header { background: rgba(0, 0, 0, 0.8); border-bottom: 1px solid rgba(255, 255, 255, 0.03); }
-        #main-header.scrolled { border: 1px solid rgba(229, 9, 20, 0.25) !important; box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7); transform: translateY(4px); }
+        .glass-header { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0, 0, 0, 0.05); transition: all 0.5s ease; }
+        .dark .glass-header { background: rgba(0, 0, 0, 0.82); border-bottom: 1px solid rgba(0, 229, 255, 0.08); }
+        #main-header.scrolled { border: 1px solid rgba(0, 229, 255, 0.28) !important; box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7); transform: translateY(4px); }
 
         #page-overlay.active { opacity: 1; pointer-events: auto; }
 
         .drawer { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(25px); transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
-        .dark .drawer { background: rgba(18, 18, 22, 0.98); }
+        .dark .drawer { background: rgba(8, 13, 17, 0.98); }
         .drawer-right { transform: translateX(100%); right: 0; left: auto; } .drawer-right.active { transform: translateX(0); }
 
-        .faq-answer { max-height: 0; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; } .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 1rem; opacity: 1; } .faq-item.active .faq-icon { transform: rotate(180deg); color: #e50914; }
-        .toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: #e50914; color: #ffffff; padding: 10px 20px; border-radius: 50px; z-index: 9999; transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 0.875rem; font-weight: bold; } .toast.show { bottom: 20px; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; } .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 1rem; opacity: 1; } .faq-item.active .faq-icon { transform: rotate(180deg); color: rgb(var(--primary-rgb)); }
+        .toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #00e5ff 0%, #00b8d4 100%); color: #000000; padding: 10px 20px; border-radius: 50px; z-index: 9999; transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 0.875rem; font-weight: bold; box-shadow: 0 10px 25px rgba(0, 229, 255, 0.35); } .toast.show { bottom: 20px; }
         .perspective-container { perspective: 1200px; z-index: 50; } .phone-3d { transform-style: preserve-3d; transform: rotateY(-8deg) rotateX(2deg); transition: transform 0.3s ease; }
         .phone-3d:hover { transform: rotateY(0deg) rotateX(0deg) scale(1.02); }
         .floating-elem { animation: floatAnim 3.5s ease-in-out infinite; } @keyframes floatAnim { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-15px) scale(1.05); } }
@@ -82,7 +93,7 @@
     <div id="preloader" class="fixed inset-0 z-[9999] bg-lightBg dark:bg-darkBg flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
         <div dir="ltr" class="text-center animate-pulse-fade flex items-center gap-3">
             <span class="text-4xl md:text-6xl font-black tracking-wider text-primary font-sans">WCED</span>
-            <div class="bg-primary text-white font-black px-3 py-1 text-2xl md:text-4xl rounded-xl font-sans"><i class="fas fa-play"></i></div>
+            <img src="logo.jpg" alt="WCED LIVE" class="w-12 h-12 md:w-16 md:h-16 rounded-2xl object-cover border border-primary/40 shadow-[0_0_25px_rgba(0,229,255,0.45)]">
             <span class="text-4xl md:text-6xl font-black tracking-wider text-gray-900 dark:text-white font-sans">LIVE</span>
         </div>
     </div>
@@ -96,7 +107,7 @@
             <div class="container mx-auto px-4 lg:px-6 flex justify-between items-center relative w-full">
                 <a href="#home" dir="ltr" class="flex items-center gap-2 font-sans tracking-wide hover:scale-105 transition-transform duration-300 relative z-[65]">
                     <span class="text-xl md:text-2xl font-black text-primary">WCED</span>
-                    <span class="bg-primary text-white font-black px-1.5 py-0.5 text-sm md:text-base rounded-md flex items-center justify-center"><i class="fas fa-play text-xs"></i></span>
+                    <img src="logo.jpg" alt="WCED LIVE" class="w-8 h-8 md:w-9 md:h-9 rounded-lg object-cover border border-primary/40 shadow-[0_0_12px_rgba(0,229,255,0.3)]">
                     <span class="text-xl md:text-2xl font-black text-gray-900 dark:text-white">LIVE</span>
                 </a>
                 <nav aria-label="التنقل الرئيسي">
@@ -118,7 +129,7 @@
                         </select>
                     </div>
 
-                    <button id="theme-toggle" aria-label="تبديل الوضع" class="w-9 h-9 rounded-full flex items-center justify-center bg-gray-200/50 dark:bg-gray-800/50 hover:bg-primary hover:text-white transition-all text-sm"><i class="fas fa-moon"></i></button>
+                    <button id="theme-toggle" aria-label="تبديل الوضع" class="w-9 h-9 rounded-full flex items-center justify-center bg-gray-200/50 dark:bg-gray-800/50 hover:bg-primary hover:text-black transition-all text-sm"><i class="fas fa-moon"></i></button>
                     <button onclick="openModal('mobile-modal')" class="hidden md:flex btn-prime px-5 py-2 rounded-xl text-sm font-bold items-center gap-2"><i class="fas fa-download"></i> <span data-lang="btn_download_now">حمل الآن</span></button>
                     <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden w-9 h-9 flex items-center justify-center text-lg bg-gray-200/50 dark:bg-gray-800/50 rounded-full text-primary"><i class="fas fa-bars"></i></button>
                 </div>
@@ -129,7 +140,7 @@
     <aside id="mobile-drawer" class="drawer drawer-right fixed top-0 bottom-0 w-[280px] z-[80] shadow-2xl flex flex-col md:hidden">
         <div class="p-5 flex justify-between items-center border-b border-gray-200/20">
             <h3 class="text-xl font-bold text-primary" data-lang="drawer_title">القائمة</h3>
-            <button id="close-mobile-drawer" aria-label="إغلاق القائمة" class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white"><i class="fas fa-times text-sm"></i></button>
+            <button id="close-mobile-drawer" aria-label="إغلاق القائمة" class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-black"><i class="fas fa-times text-sm"></i></button>
         </div>
         <nav class="p-5 flex flex-col gap-3 flex-1">
             <a href="#home" class="p-3 rounded-xl text-base font-bold hover:bg-primary/10 hover:text-primary flex items-center gap-3 transition-all"><i class="fas fa-home w-5"></i> <span data-lang="nav_home">الرئيسية</span></a>
@@ -145,40 +156,40 @@
     <section id="home" class="min-h-screen flex items-center justify-center pt-32 pb-12 relative z-10 overflow-hidden">
         <div class="container mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div class="text-center lg:text-start relative z-10">
-                <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-primary/10 text-primary font-bold mb-6 text-xs border border-primary/20 backdrop-blur-sm">
+                <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-primary/10 text-primary font-bold mb-6 text-xs border border-primary/25 backdrop-blur-sm">
                     <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span>
                     <span data-lang="hero_badge">تطبيق التلفزيون الذكي والأندرويد الأول 2026</span>
                 </div>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight" id="hero-title">عالم الرياضة والترفيه <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">بين يديك الآن!</span></h1>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight" id="hero-title">عالم الرياضة والترفيه <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-400 to-sky-300">بين يديك الآن!</span></h1>
                 <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 mb-8 font-medium max-w-md mx-auto lg:mx-0 leading-relaxed" data-lang="hero_desc">استمتع بتجربة بث تفاعلية سريعة ومصممة خصيصاً للشاشات الكبيرة والهواتف بأعلى ثبات واستقرار على خوادم فائقة السرعة.</p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                     <button onclick="openModal('mobile-modal')" class="btn-prime text-base px-8 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg"><i class="fas fa-mobile-alt text-lg"></i> <span data-lang="btn_mobile">تنزيل للموبايل</span></button>
-                    <button onclick="openModal('tv-modal')" class="bg-white/80 dark:bg-darkSurface/80 backdrop-blur-sm text-primary border-2 border-primary/40 hover:border-primary hover:bg-primary hover:text-white transition-all duration-300 text-base px-8 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2"><i class="fas fa-tv text-lg"></i> <span data-lang="btn_tv">تنزيل للشاشة</span></button>
+                    <button onclick="openModal('tv-modal')" class="bg-white/80 dark:bg-darkSurface/80 backdrop-blur-sm text-primary border-2 border-primary/40 hover:border-primary hover:bg-primary hover:text-black transition-all duration-300 text-base px-8 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2"><i class="fas fa-tv text-lg"></i> <span data-lang="btn_tv">تنزيل للشاشة</span></button>
                 </div>
             </div>
 
             <div class="relative flex justify-center h-[380px] md:h-[500px] w-full items-center perspective-container">
-                <div class="floating-elem absolute top-10 right-4 md:right-10 w-12 h-12 bg-white dark:bg-darkSurface rounded-full shadow-xl flex items-center justify-center text-primary text-xl border border-primary/10"><i class="fas fa-tv"></i></div>
-                <div class="floating-elem absolute bottom-20 left-4 md:left-10 w-12 h-12 bg-white dark:bg-darkSurface rounded-full shadow-lg flex items-center justify-center text-red-500 text-xl border border-primary/10" style="animation-delay: 1s;"><i class="fas fa-bolt"></i></div>
-                <div class="floating-elem absolute top-1/2 -right-2 md:-right-6 w-12 h-12 bg-white dark:bg-darkSurface rounded-full shadow-lg flex items-center justify-center text-gray-400 text-xl border border-primary/10" style="animation-delay: 2s;"><i class="fas fa-play"></i></div>
+                <div class="floating-elem absolute top-10 right-4 md:right-10 w-12 h-12 bg-white dark:bg-darkSurface rounded-full shadow-xl flex items-center justify-center text-primary text-xl border border-primary/20"><i class="fas fa-tv"></i></div>
+                <div class="floating-elem absolute bottom-20 left-4 md:left-10 w-12 h-12 bg-white dark:bg-darkSurface rounded-full shadow-lg flex items-center justify-center text-cyan-400 text-xl border border-primary/20" style="animation-delay: 1s;"><i class="fas fa-bolt"></i></div>
+                <div class="floating-elem absolute top-1/2 -right-2 md:-right-6 w-12 h-12 bg-white dark:bg-darkSurface rounded-full shadow-lg flex items-center justify-center text-sky-400 text-xl border border-primary/20" style="animation-delay: 2s;"><i class="fas fa-play"></i></div>
 
-                <div class="phone-3d animate-float-phone relative w-[220px] md:w-[260px] h-full bg-black border-[8px] border-gray-800 dark:border-gray-900 rounded-[2.5rem] shadow-[0_30px_70px_rgba(229,9,20,0.2)] overflow-hidden">
+                <div class="phone-3d animate-float-phone relative w-[220px] md:w-[260px] h-full bg-black border-[8px] border-gray-800 dark:border-gray-900 rounded-[2.5rem] shadow-[0_30px_70px_rgba(0,229,255,0.22)] overflow-hidden">
                     <div class="absolute top-2 left-1/2 transform -translate-x-1/2 w-16 h-5 bg-black rounded-full z-50"></div>
-                    <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent pointer-events-none z-40"></div>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-cyan-400/5 to-transparent pointer-events-none z-40"></div>
                     <div class="w-full h-full bg-[#000000] flex flex-col items-center justify-center p-4">
                         <div class="text-center font-sans">
-                            <p class="text-primary text-4xl font-black tracking-wide">WCED</p>
-                            <p class="bg-primary text-white font-black px-3 py-1 rounded-md text-xl inline-block mt-2 shadow-lg shadow-red-500/50"><i class="fas fa-play"></i></p>
+                            <p class="text-[#00e5ff] text-4xl font-black tracking-wide">WCED</p>
+                            <img src="logo.jpg" alt="WCED LIVE" class="w-24 h-24 mx-auto my-2 rounded-2xl object-cover drop-shadow-[0_0_20px_rgba(0,229,255,0.5)]">
                             <p class="text-white text-3xl font-black tracking-wide mt-1">LIVE</p>
                         </div>
-                        <p class="text-[10px] text-gray-500 mt-6 tracking-widest uppercase font-mono">Premium Streaming</p>
+                        <p class="text-[10px] text-cyan-200/50 mt-6 tracking-widest uppercase font-mono">Premium Streaming</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="features" class="py-20 relative z-20 bg-white/60 dark:bg-darkSurface/60 backdrop-blur-md border-y border-gray-100 dark:border-gray-950 overflow-hidden">
+    <section id="features" class="py-20 relative z-20 bg-white/60 dark:bg-darkSurface/60 backdrop-blur-md border-y border-gray-100 dark:border-cyan-950/40 overflow-hidden">
         <div class="container mx-auto px-4 md:px-6">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-black mb-3" data-lang="features_title">مميزات WCED LIVE</h2>
@@ -225,7 +236,7 @@
         </div>
     </section>
 
-    <section id="faq" class="py-20 relative z-20 bg-white/60 dark:bg-darkSurface/60 backdrop-blur-md border-y border-gray-100 dark:border-gray-950">
+    <section id="faq" class="py-20 relative z-20 bg-white/60 dark:bg-darkSurface/60 backdrop-blur-md border-y border-gray-100 dark:border-cyan-950/40">
         <div class="container mx-auto px-4 max-w-3xl">
             <div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-black mb-2" data-lang="faq_title">الأسئلة الشائعة</h2></div>
             <div class="flex flex-col gap-4">
@@ -256,16 +267,16 @@
             <h2 class="text-3xl md:text-4xl font-black mb-8" data-lang="download_footer_title">احصل على نسختك الأصليّة الآن</h2>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
                 <button onclick="openModal('mobile-modal')" class="btn-prime w-full sm:w-auto px-10 py-4 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-lg"><i class="fas fa-mobile-alt text-2xl"></i> <span data-lang="btn_mobile_version">نسخة الموبايل</span></button>
-                <button onclick="openModal('tv-modal')" class="bg-white/90 dark:bg-darkSurface/90 border-2 border-primary/40 text-primary hover:border-primary hover:bg-primary hover:text-white transition-all w-full sm:w-auto px-10 py-4 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-md"><i class="fas fa-tv text-2xl"></i> <span data-lang="btn_tv_version">نسخة الشاشات</span></button>
+                <button onclick="openModal('tv-modal')" class="bg-white/90 dark:bg-darkSurface/90 border-2 border-primary/40 text-primary hover:border-primary hover:bg-primary hover:text-black transition-all w-full sm:w-auto px-10 py-4 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-md"><i class="fas fa-tv text-2xl"></i> <span data-lang="btn_tv_version">نسخة الشاشات</span></button>
             </div>
         </div>
     </section>
 
-    <footer class="bg-white/80 dark:bg-[#07070a]/90 backdrop-blur-md pt-12 pb-8 border-t border-gray-100 dark:border-gray-900 text-center relative z-20">
+    <footer class="bg-white/80 dark:bg-[#05080b]/90 backdrop-blur-md pt-12 pb-8 border-t border-gray-100 dark:border-cyan-950/40 text-center relative z-20">
         <div class="container mx-auto px-4">
-            <div dir="ltr" class="font-sans text-xl font-black mb-4 flex justify-center items-center gap-1">
+            <div dir="ltr" class="font-sans text-xl font-black mb-4 flex justify-center items-center gap-2">
                 <span class="text-primary">WCED</span>
-                <span class="bg-primary text-white px-1.5 py-0.5 rounded text-xs"><i class="fas fa-play"></i></span>
+                <img src="logo.jpg" alt="WCED LIVE" class="w-7 h-7 rounded-md object-cover border border-primary/40 shadow-[0_0_10px_rgba(0,229,255,0.25)]">
                 <span class="text-gray-900 dark:text-white">LIVE</span>
             </div>
             <p class="text-gray-500 font-medium text-sm mb-6 max-w-md mx-auto" data-lang="footer_desc">منصتك المتكاملة لإدارة وبث قنوات التلفزيون والأندرويد بأداء فائق وتصميم تفاعلي فخم وحركي متطور.</p>
@@ -278,10 +289,10 @@
     <!-- مودال الموبايل -->
     <div id="mobile-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-400 px-4">
         <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModals()"></div>
-        <div class="bg-white dark:bg-darkSurface w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 transition-all duration-400 modal-content relative z-10 border border-gray-200 dark:border-gray-800">
+        <div class="bg-white dark:bg-darkSurface w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 transition-all duration-400 modal-content relative z-10 border border-gray-200 dark:border-cyan-900/40">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="text-2xl font-black text-primary" data-lang="modal_mobile_header">تحميل للموبايل</h3>
-                <button onclick="closeModals()" aria-label="إغلاق" class="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-white"><i class="fas fa-times"></i></button>
+                <button onclick="closeModals()" aria-label="إغلاق" class="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-black"><i class="fas fa-times"></i></button>
             </div>
             <div class="flex flex-col gap-3">
                 <a href="https://github.com/hasb991-creator/wced-live/releases/download/1.4/WCEDLIVE_1.4.apk" download="WCEDLIVE_1.4.apk" class="bg-lightBg dark:bg-darkBg p-4 rounded-xl border border-gray-200 dark:border-gray-800 flex items-center justify-between hover:border-primary group transition-all">
@@ -297,15 +308,15 @@
     <!-- مودال التلفزيون -->
     <div id="tv-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-400 px-4">
         <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModals()"></div>
-        <div class="bg-white dark:bg-darkSurface w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 transition-all duration-400 modal-content relative z-10 border border-gray-200 dark:border-gray-800">
+        <div class="bg-white dark:bg-darkSurface w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 transition-all duration-400 modal-content relative z-10 border border-gray-200 dark:border-cyan-900/40">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="text-2xl font-black text-primary" data-lang="modal_tv_header">تحميل للشاشات</h3>
-                <button onclick="closeModals()" aria-label="إغلاق" class="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-white"><i class="fas fa-times"></i></button>
+                <button onclick="closeModals()" aria-label="إغلاق" class="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-black"><i class="fas fa-times"></i></button>
             </div>
             <div class="flex flex-col gap-3">
-                <div class="bg-gradient-to-r from-red-500/10 to-red-600/10 p-5 rounded-2xl border border-red-500/20 text-center relative overflow-hidden group">
+                <div class="bg-gradient-to-r from-cyan-500/10 to-sky-500/10 p-5 rounded-2xl border border-cyan-400/25 text-center relative overflow-hidden group">
                     <span class="font-bold text-lg text-primary mb-3 block relative z-10"><i class="fas fa-tv pr-1"></i> <span data-lang="modal_downloader_title">كود تطبيق Downloader</span></span>
-                    <button onclick="copyDownloaderCode()" class="w-full bg-white dark:bg-darkSurface border-2 border-red-500/30 p-3 rounded-xl text-3xl font-black tracking-widest font-sans text-gray-800 dark:text-white hover:bg-primary hover:text-white hover:border-primary transition-all focus:outline-none shadow-sm relative z-10" id="dCode">2078233</button>
+                    <button onclick="copyDownloaderCode()" class="w-full bg-white dark:bg-darkSurface border-2 border-cyan-400/35 p-3 rounded-xl text-3xl font-black tracking-widest font-sans text-gray-800 dark:text-white hover:bg-primary hover:text-black hover:border-primary transition-all focus:outline-none shadow-sm relative z-10" id="dCode">2078233</button>
                     <p class="text-xs text-primary font-bold mt-3 relative z-10" data-lang="modal_downloader_copy">اضغط لنسخ الكود</p>
                 </div>
             </div>
@@ -324,7 +335,7 @@
             ar: {
                 toast_success: "تم نسخ الكود بنجاح!", nav_home: "الرئيسية", nav_features: "المميزات", nav_devices: "الأجهزة المدعومة", nav_faq: "الأسئلة الشائعة",
                 btn_download_now: "حمل الآن", drawer_title: "القائمة", hero_badge: "تطبيق التلفزيون الذكي والأندرويد الأول 2026",
-                hero_title_html: 'عالم الرياضة والترفيه <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">بين يديك الآن!</span>',
+                hero_title_html: 'عالم الرياضة والترفيه <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-400 to-sky-300">بين يديك الآن!</span>',
                 hero_desc: "استمتع بتجربة بث تفاعلية سريعة ومصممة خصيصاً للشاشات الكبيرة والهواتف بأعلى ثبات واستقرار على خوادم فائقة السرعة.",
                 btn_mobile: "تنزيل للموبايل", btn_tv: "تنزيل للشاشة", features_title: "مميزات WCED LIVE", features_subtitle: "بنية برمجية متطورة تضمن لك أفضل أداء بث على الإطلاق",
                 feat1_title: "واجهة مخصصة للتلفاز", feat1_desc: "تنقل مرن وسلس بين القوائم والمجموعات تم تصميمه ليتوافق بالكامل مع أجهزة التحكم عن بعد للشاشات (Remote Control).",
@@ -342,7 +353,7 @@
             en: {
                 toast_success: "Code copied successfully!", nav_home: "Home", nav_features: "Features", nav_devices: "Devices", nav_faq: "FAQ",
                 btn_download_now: "Download Now", drawer_title: "Menu", hero_badge: "The #1 Smart TV & Android App 2026",
-                hero_title_html: 'World of Sports & Entertainment <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">In Your Hands Now!</span>',
+                hero_title_html: 'World of Sports & Entertainment <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-400 to-sky-300">In Your Hands Now!</span>',
                 hero_desc: "Enjoy a fast, interactive streaming experience tailored for big screens and phones, with top stability on high-speed servers.",
                 btn_mobile: "Download Mobile", btn_tv: "Download for TV", features_title: "WCED LIVE Features", features_subtitle: "Advanced software engine ensuring the best streaming performance ever",
                 feat1_title: "Tailored TV Interface", feat1_desc: "Fluid and smooth navigation between menus and groups, fully designed to be compatible with TV Remote Controls.",
@@ -360,7 +371,7 @@
             fr: {
                 toast_success: "Code copié avec succès!", nav_home: "Accueil", nav_features: "Fonctionnalités", nav_devices: "Appareils", nav_faq: "FAQ",
                 btn_download_now: "Télécharger", drawer_title: "Menu", hero_badge: "L'application #1 pour Smart TV & Android 2026",
-                hero_title_html: 'Le Monde du Sport et du Divertissement <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">Entre Vos Mains!</span>',
+                hero_title_html: 'Le Monde du Sport et du Divertissement <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-400 to-sky-300">Entre Vos Mains!</span>',
                 hero_desc: "Profitez d'une expérience de streaming rapide et interactive pour grands écrans et téléphones, avec une stabilité maximale sur serveurs ultra-rapides.",
                 btn_mobile: "Pour Mobile", btn_tv: "Pour Écran TV", features_title: "Caractéristiques de WCED LIVE", features_subtitle: "Un moteur logiciel avancé garantissant les meilleures performances de streaming",
                 feat1_title: "Interface TV Dédiée", feat1_desc: "Navigation fluide entre les menus et les groupes, entièrement optimisée pour les télécommandes de télévision.",
@@ -378,7 +389,7 @@
             es: {
                 toast_success: "¡Código copiado con éxito!", nav_home: "Inicio", nav_features: "Características", nav_devices: "Dispositivos", nav_faq: "FAQ",
                 btn_download_now: "Descargar Ahora", drawer_title: "Menú", hero_badge: "La aplicación #1 para Smart TV y Android 2026",
-                hero_title_html: 'El Mundo del Deporte y el Entretenimiento <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">¡En Tus Manos Ahora!</span>',
+                hero_title_html: 'El Mundo del Deporte y el Entretenimiento <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-400 to-sky-300">¡En Tus Manos Ahora!</span>',
                 hero_desc: "Disfruta de una experiencia de streaming rápida e interactiva adaptada para pantallas grandes y móviles, con la máxima estabilidad en servidores de alta velocidad.",
                 btn_mobile: "Para Móvil", btn_tv: "Para TV", features_title: "Características de WCED LIVE", features_subtitle: "Motor de software avanzado que garantiza el mejor rendimiento de transmisión",
                 feat1_title: "Interfaz Adaptada a TV", feat1_desc: "Navegación fluida y suave entre menús y grupos, totalmente diseñada para ser compatible con mandos a distancia de TV.",
@@ -396,7 +407,7 @@
             tr: {
                 toast_success: "Kod başarıyla kopyalandı!", nav_home: "Ana Sayfa", nav_features: "Özellikler", nav_devices: "Cihazlar", nav_faq: "SSS",
                 btn_download_now: "Şimdi İndir", drawer_title: "Menü", hero_badge: "#1 Smart TV & Android Uygulaması 2026",
-                hero_title_html: 'Spor ve Eğlence Dünyası <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">Şimdi Ellerinizde!</span>',
+                hero_title_html: 'Spor ve Eğlence Dünyası <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-400 to-sky-300">Şimdi Ellerinizde!</span>',
                 hero_desc: "Yüksek hızlı sunucularda maksimum kararlılıkla, büyük ekranlar ve telefonlar için özel tasarlanmış hızlı, etkileşimli yayın deneyiminin tadını çıkarın.",
                 btn_mobile: "Mobil İndir", btn_tv: "TV İçin İndir", features_title: "WCED LIVE Özellikleri", features_subtitle: "Şimdiye kadarki en iyi yayın performansını sağlayan gelişmiş yazılım motoru",
                 feat1_title: "TV Özel Arayüzü", feat1_desc: "Menüler ve gruplar arasında akıcı gezinme, TV uzaktan kumandalarıyla tam uyumlu olacak şekilde tasarlanmıştır.",
@@ -489,7 +500,7 @@
                 }
             }
             draw() {
-                ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#e50914' : '#b30710';
+                ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#00e5ff' : '#009bb2';
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
@@ -519,7 +530,7 @@
                     let distance = Math.hypot(particlesArray[a].x - particlesArray[b].x, particlesArray[a].y - particlesArray[b].y);
                     if (distance < 110) {
                         opacityValue = 1 - (distance / 110);
-                        ctx.strokeStyle = document.documentElement.classList.contains('dark') ? `rgba(229, 9, 20, ${opacityValue * 0.18})` : `rgba(179, 7, 16, ${opacityValue * 0.08})`;
+                        ctx.strokeStyle = document.documentElement.classList.contains('dark') ? `rgba(0, 229, 255, ${opacityValue * 0.22})` : `rgba(0, 155, 178, ${opacityValue * 0.12})`;
                         ctx.lineWidth = 0.8;
                         ctx.beginPath();
                         ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
@@ -548,12 +559,12 @@
         const htmlEl = document.documentElement;
         if (safeGetStorage('theme') === 'light') {
             htmlEl.classList.remove('dark');
-            themeBtn.innerHTML = '<i class="fas fa-sun text-red-500"></i>';
+            themeBtn.innerHTML = '<i class="fas fa-sun text-cyan-500"></i>';
         }
         themeBtn.onclick = () => {
             htmlEl.classList.toggle('dark');
             safeSetStorage('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
-            themeBtn.innerHTML = htmlEl.classList.contains('dark') ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun text-red-500"></i>';
+            themeBtn.innerHTML = htmlEl.classList.contains('dark') ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun text-cyan-500"></i>';
         };
 
         const scrollTopBtn = document.getElementById('scrollTopBtn');
