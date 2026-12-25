@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-pt-20">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>WCED LIVE | تحميل التطبيق الأصلي 2026</title>
+    <meta name="description" content="حمل الآن تطبيق WCED LIVE الإصدار الأحدث. استمتع بمشاهدة القنوات الرياضية والترفيهية بجودة عالية بدون تقطيع.">
+    <meta name="keywords" content="WCED LIVE, تحميل WCED LIVE, تطبيق بث مباشر, مباريات اليوم, قنوات مشفرة مجانا">
+    <meta name="author" content="WCED LIVE Team">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e50914'/%3E%3Cpolygon points='24,18 24,46 48,32' fill='%23ffffff'/%3E%3C/svg%3E">
+
+    <meta name="theme-color" content="#e50914">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e50914',
+                        primaryHover: '#b30710',
+                        darkBg: '#000000',
+                        darkSurface: '#121212',
+                        lightBg: '#f8fafc',
+                        lightSurface: '#ffffff'
+                    },
+                    fontFamily: { tajawal: ['Tajawal', 'sans-serif'] },
+                    animation: { 'spin-slow': 'spin 8s linear infinite', 'float-phone': 'floatPhone 5s ease-in-out infinite' },
+                    keyframes: { floatPhone: { '0%, 100%': { transform: 'translateY(0) rotateY(-8deg) rotateX(2deg)' }, '50%': { transform: 'translateY(-15px) rotateY(-3deg) rotateX(-2deg)' } } }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; overflow-x: hidden; transition: background-color 0.3s ease, color 0.3s ease; }
+        html { scroll-behavior: smooth; }
+
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .dark #bg-canvas { opacity: 0.8; }
+        html:not(.dark) #bg-canvas { opacity: 0.15; }
+
+        @keyframes pulseFade { 0%, 100% { opacity: 0.4; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.05); } }
+        .animate-pulse-fade { animation: pulseFade 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; } ::-webkit-scrollbar-thumb:hover { background: #e50914; }
+
+        .btn-prime { background: linear-gradient(135deg, #e50914 0%, #b30710 100%); color: #ffffff; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; border: none; z-index: 10; }
+        .btn-prime::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: inherit; border-radius: inherit; z-index: -1; opacity: 0; transition: all 0.4s; box-shadow: 0 0 20px 5px rgba(229, 9, 20, 0.6); }
+        .btn-prime:hover { transform: translateY(-4px) scale(1.03); color: #ffffff; }
+        .btn-prime:hover::after { opacity: 1; }
+
+        .interactive-card { transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .interactive-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px -5px rgba(229, 9, 20, 0.15); border-color: rgba(229, 9, 20, 0.4) !important; }
+
+        .glass-header { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0, 0, 0, 0.05); transition: all 0.5s ease; }
+        .dark .glass-header { background: rgba(0, 0, 0, 0.8); border-bottom: 1px solid rgba(255, 255, 255, 0.03); }
+        #main-header.scrolled { border: 1px solid rgba(229, 9, 20, 0.25) !important; box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7); transform: translateY(4px); }
+
+        #page-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .drawer { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(25px); transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        .dark .drawer { background: rgba(18, 18, 22, 0.98); }
+        .drawer-right { transform: translateX(100%); right: 0; left: auto; } .drawer-right.active { transform: translateX(0); }
+
+        .faq-answer { max-height: 0; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; } .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 1rem; opacity: 1; } .faq-item.active .faq-icon { transform: rotate(180deg); color: #e50914; }
+        .toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: #e50914; color: #ffffff; padding: 10px 20px; border-radius: 50px; z-index: 9999; transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 0.875rem; font-weight: bold; } .toast.show { bottom: 20px; }
+        .perspective-container { perspective: 1200px; z-index: 50; } .phone-3d { transform-style: preserve-3d; transform: rotateY(-8deg) rotateX(2deg); transition: transform 0.3s ease; }
+        .phone-3d:hover { transform: rotateY(0deg) rotateX(0deg) scale(1.02); }
+        .floating-elem { animation: floatAnim 3.5s ease-in-out infinite; } @keyframes floatAnim { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-15px) scale(1.05); } }
+    </style>
+</head>
+<body id="top" class="bg-lightBg text-gray-900 dark:bg-darkBg dark:text-white relative font-tajawal">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="preloader" class="fixed inset-0 z-[9999] bg-lightBg dark:bg-darkBg flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
+        <div dir="ltr" class="text-center animate-pulse-fade flex items-center gap-3">
+            <span class="text-4xl md:text-6xl font-black tracking-wider text-primary font-sans">WCED</span>
+            <div class="bg-primary text-white font-black px-3 py-1 text-2xl md:text-4xl rounded-xl font-sans"><i class="fas fa-play"></i></div>
+            <span class="text-4xl md:text-6xl font-black tracking-wider text-gray-900 dark:text-white font-sans">LIVE</span>
+        </div>
+    </div>
+
+    <div id="page-overlay" class="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-400"></div>
+    <div id="copy-toast" class="toast flex items-center gap-2"><i class="fas fa-check-circle"></i> <span data-lang="toast_success">تم نسخ الكود بنجاح!</span></div>
+    <button id="scrollTopBtn" aria-label="العودة للأعلى" class="fixed bottom-6 left-6 w-12 h-12 btn-prime rounded-full flex items-center justify-center text-lg z-50 opacity-0 pointer-events-none transition-all duration-300 translate-y-10"><i class="fas fa-arrow-up"></i></button>
+
+    <div id="header-wrapper" class="fixed top-0 left-0 right-0 z-[60] transition-all duration-500 ease-in-out">
+        <header id="main-header" class="glass-header w-full mx-auto h-[65px] md:h-[75px] flex items-center border-b">
+            <div class="container mx-auto px-4 lg:px-6 flex justify-between items-center relative w-full">
+                <a href="#home" dir="ltr" class="flex items-center gap-2 font-sans tracking-wide hover:scale-105 transition-transform duration-300 relative z-[65]">
+                    <span class="text-xl md:text-2xl font-black text-primary">WCED</span>
+                    <span class="bg-primary text-white font-black px-1.5 py-0.5 text-sm md:text-base rounded-md flex items-center justify-center"><i class="fas fa-play text-xs"></i></span>
+                    <span class="text-xl md:text-2xl font-black text-gray-900 dark:text-white">LIVE</span>
+                </a>
+                <nav aria-label="التنقل الرئيسي">
+                    <ul class="hidden md:flex gap-6 text-base font-bold">
+                        <li><a href="#home" class="hover:text-primary transition-colors duration-200" data-lang="nav_home">الرئيسية</a></li>
+                        <li><a href="#features" class="hover:text-primary transition-colors duration-200" data-lang="nav_features">المميزات</a></li>
+                        <li><a href="#devices" class="hover:text-primary transition-colors duration-200" data-lang="nav_devices">الأجهزة المدعومة</a></li>
+                        <li><a href="#faq" class="hover:text-primary transition-colors duration-200" data-lang="nav_faq">الأسئلة الشائعة</a></li>
+                    </ul>
+                </nav>
+                <div class="flex items-center gap-2 relative z-[65]">
+                    <div class="relative inline-block text-right">
+                        <select id="lang-select" aria-label="اختر اللغة" class="bg-gray-200/60 dark:bg-darkSurface/80 text-gray-900 dark:text-white font-bold text-xs rounded-xl px-2.5 py-2 border border-gray-300 dark:border-gray-800 cursor-pointer focus:outline-none hover:border-primary transition-all">
+                            <option value="ar">العربية 🇸🇦</option>
+                            <option value="en">English 🇬🇧</option>
+                            <option value="fr">Français 🇫🇷</option>
+                            <option value="es">Español 🇪🇸</option>
+                            <option value="tr">Türkçe 🇹🇷</option>
+                        </select>
+                    </div>
+
+                    <button id="theme-toggle" aria-label="تبديل الوضع" class="w-9 h-9 rounded-full flex items-center justify-center bg-gray-200/50 dark:bg-gray-800/50 hover:bg-primary hover:text-white transition-all text-sm"><i class="fas fa-moon"></i></button>
+                    <button onclick="openModal('mobile-modal')" class="hidden md:flex btn-prime px-5 py-2 rounded-xl text-sm font-bold items-center gap-2"><i class="fas fa-download"></i> <span data-lang="btn_download_now">حمل الآن</span></button>
+                    <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden w-9 h-9 flex items-center justify-center text-lg bg-gray-200/50 dark:bg-gray-800/50 rounded-full text-primary"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <aside id="mobile-drawer" class="drawer drawer-right fixed top-0 bottom-0 w-[280px] z-[80] shadow-2xl flex flex-col md:hidden">
+        <div class="p-5 flex justify-between items-center border-b border-gray-200/20">
+            <h3 class="text-xl font-bold text-primary" data-lang="drawer_title">القائمة</h3>
+            <button id="close-mobile-drawer" aria-label="إغلاق القائمة" class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white"><i class="fas fa-times text-sm"></i></button>
+        </div>
+        <nav class="p-5 flex flex-col gap-3 flex-1">
+            <a href="#home" class="p-3 rounded-xl text-base font-bold hover:bg-primary/10 hover:text-primary flex items-center gap-3 transition-all"><i class="fas fa-home w-5"></i> <span data-lang="nav_home">الرئيسية</span></a>
+            <a href="#features" class="p-3 rounded-xl text-base font-bold hover:bg-primary/10 hover:text-primary flex items-center gap-3 transition-all"><i class="fas fa-star w-5"></i> <span data-lang="nav_features">المميزات</span></a>
+            <a href="#devices" class="p-3 rounded-xl text-base font-bold hover:bg-primary/10 hover:text-primary flex items-center gap-3 transition-all"><i class="fas fa-tv w-5"></i> <span data-lang="nav_devices">الأجهزة</span></a>
+            <a href="#faq" class="p-3 rounded-xl text-base font-bold hover:bg-primary/10 hover:text-primary flex items-center gap-3 transition-all"><i class="fas fa-question-circle w-5"></i> <span data-lang="nav_faq">الأسئلة</span></a>
+        </nav>
+        <div class="p-5 border-t border-gray-200/20">
+            <button onclick="closeMobileDrawer(); openModal('mobile-modal')" class="btn-prime w-full py-3 rounded-xl text-base font-bold flex justify-center items-center gap-2"><i class="fas fa-download"></i> <span data-lang="btn_download_now">حمل الآن</span></button>
+        </div>
+    </aside>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-32 pb-12 relative z-10 overflow-hidden">
+        <div class="container mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="text-center lg:text-start relative z-10">
+                <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-primary/10 text-primary font-bold mb-6 text-xs border border-primary/20 backdrop-blur-sm">
+                    <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span>
+                    <span data-lang="hero_badge">تطبيق التلفزيون الذكي والأندرويد الأول 2026</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight" id="hero-title">عالم الرياضة والترفيه <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">بين يديك الآن!</span></h1>
+                <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 mb-8 font-medium max-w-md mx-auto lg:mx-0 leading-relaxed" data-lang="hero_desc">استمتع بتجربة بث تفاعلية سريعة ومصممة خصيصاً للشاشات الكبيرة والهواتف بأعلى ثبات واستقرار على خوادم فائقة السرعة.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <button onclick="openModal('mobile-modal')" class="btn-prime text-base px-8 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg"><i class="fas fa-mobile-alt text-lg"></i> <span data-lang="btn_mobile">تنزيل للموبايل</span></button>
+                    <button onclick="openModal('tv-modal')" class="bg-white/80 dark:bg-darkSurface/80 backdrop-blur-sm text-primary border-2 border-primary/40 hover:border-primary hover:bg-primary hover:text-white transition-all duration-300 text-base px-8 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2"><i class="fas fa-tv text-lg"></i> <span data-lang="btn_tv">تنزيل للشاشة</span></button>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center h-[380px] md:h-[500px] w-full items-center perspective-container">
+                <div class="floating-elem absolute top-10 right-4 md:right-10 w-12 h-12 bg-white dark:bg-darkSurface rounded-full shadow-xl flex items-center justify-center text-primary text-xl border border-primary/10"><i class="fas fa-tv"></i></div>
+                <div class="floating-elem absolute bottom-20 left-4 md:left-10 w-12 h-12 bg-white dark:bg-darkSurface rounded-full shadow-lg flex items-center justify-center text-red-500 text-xl border border-primary/10" style="animation-delay: 1s;"><i class="fas fa-bolt"></i></div>
+                <div class="floating-elem absolute top-1/2 -right-2 md:-right-6 w-12 h-12 bg-white dark:bg-darkSurface rounded-full shadow-lg flex items-center justify-center text-gray-400 text-xl border border-primary/10" style="animation-delay: 2s;"><i class="fas fa-play"></i></div>
+
+                <div class="phone-3d animate-float-phone relative w-[220px] md:w-[260px] h-full bg-black border-[8px] border-gray-800 dark:border-gray-900 rounded-[2.5rem] shadow-[0_30px_70px_rgba(229,9,20,0.2)] overflow-hidden">
+                    <div class="absolute top-2 left-1/2 transform -translate-x-1/2 w-16 h-5 bg-black rounded-full z-50"></div>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent pointer-events-none z-40"></div>
+                    <div class="w-full h-full bg-[#000000] flex flex-col items-center justify-center p-4">
+                        <div class="text-center font-sans">
+                            <p class="text-primary text-4xl font-black tracking-wide">WCED</p>
+                            <p class="bg-primary text-white font-black px-3 py-1 rounded-md text-xl inline-block mt-2 shadow-lg shadow-red-500/50"><i class="fas fa-play"></i></p>
+                            <p class="text-white text-3xl font-black tracking-wide mt-1">LIVE</p>
+                        </div>
+                        <p class="text-[10px] text-gray-500 mt-6 tracking-widest uppercase font-mono">Premium Streaming</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-20 relative z-20 bg-white/60 dark:bg-darkSurface/60 backdrop-blur-md border-y border-gray-100 dark:border-gray-950 overflow-hidden">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black mb-3" data-lang="features_title">مميزات WCED LIVE</h2>
+                <p class="text-gray-500 font-medium text-sm md:text-base" data-lang="features_subtitle">بنية برمجية متطورة تضمن لك أفضل أداء بث على الإطلاق</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="interactive-card bg-lightBg/90 dark:bg-darkBg/90 p-8 rounded-2xl border border-gray-100 dark:border-gray-800/80 group">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-2xl mb-6 transition-transform group-hover:scale-110"><i class="fas fa-layer-group"></i></div>
+                    <h3 class="text-xl font-bold mb-3" data-lang="feat1_title">واجهة مخصصة للتلفاز</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed" data-lang="feat1_desc">تنقل مرن وسلس بين القوائم والمجموعات تم تصميمه ليتوافق بالكامل مع أجهزة التحكم عن بعد للشاشات (Remote Control).</p>
+                </div>
+                <div class="interactive-card bg-lightBg/90 dark:bg-darkBg/90 p-8 rounded-2xl border border-gray-100 dark:border-gray-800/80 group">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-2xl mb-6 transition-transform group-hover:scale-110"><i class="fas fa-star"></i></div>
+                    <h3 class="text-xl font-bold mb-3" data-lang="feat2_title">نظام المفضلة الذكي</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed" data-lang="feat2_desc">أضف قنواتك ومصادرك المفضلة في قائمة مخصصة للوصول السريع إليها في أي وقت بضغطة زر واحدة بدون عناء البحث.</p>
+                </div>
+                <div class="interactive-card bg-lightBg/90 dark:bg-darkBg/90 p-8 rounded-2xl border border-gray-100 dark:border-gray-800/80 group">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-2xl mb-6 transition-transform group-hover:scale-110"><i class="fas fa-sliders-h"></i></div>
+                    <h3 class="text-xl font-bold mb-3" data-lang="feat3_title">فلاتر وتقسيمات متطورة</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed" data-lang="feat3_desc">تصفح القنوات والمحتوى عبر تصنيفات وفئات منظمة وسلسة تسهل عليك العثور على باقاتك الرياضية المفضّلة فوريًا.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="devices" class="py-20 relative z-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-black mb-3" data-lang="devices_title">الأجهزة المدعومة</h2>
+            <p class="text-gray-500 font-medium text-sm md:text-base mb-12" data-lang="devices_subtitle">نظامنا المتطور مجهز للعمل بكفاءة كاملة وثبات فائق على جميع الأنظمة التالية</p>
+            <div class="flex flex-wrap justify-center gap-6 max-w-3xl mx-auto">
+                <div class="interactive-card w-32 sm:w-40 aspect-square bg-white/90 dark:bg-darkSurface/90 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center shadow-md border border-gray-100 dark:border-gray-800/60 p-4 group">
+                    <i class="fas fa-tv text-4xl text-primary mb-3 transition-transform group-hover:scale-110"></i>
+                    <span class="font-bold text-xs sm:text-sm" data-lang="device_tv">شاشات Android TV</span>
+                </div>
+                <div class="interactive-card w-32 sm:w-40 aspect-square bg-white/90 dark:bg-darkSurface/90 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center shadow-md border border-gray-100 dark:border-gray-800/60 p-4 group">
+                    <i class="fas fa-box text-4xl text-primary mb-3 transition-transform group-hover:scale-110"></i>
+                    <span class="font-bold text-xs sm:text-sm" data-lang="device_box">أجهزة TV Box</span>
+                </div>
+                <div class="interactive-card w-32 sm:w-40 aspect-square bg-white/90 dark:bg-darkSurface/90 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center shadow-md border border-gray-100 dark:border-gray-800/60 p-4 group">
+                    <i class="fas fa-mobile-alt text-4xl text-primary mb-3 transition-transform group-hover:scale-110"></i>
+                    <span class="font-bold text-xs sm:text-sm" data-lang="device_phone">هواتف الأندرويد</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-20 relative z-20 bg-white/60 dark:bg-darkSurface/60 backdrop-blur-md border-y border-gray-100 dark:border-gray-950">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-black mb-2" data-lang="faq_title">الأسئلة الشائعة</h2></div>
+            <div class="flex flex-col gap-4">
+                <div class="faq-item bg-lightBg/90 dark:bg-darkBg/90 rounded-2xl border border-gray-100 dark:border-gray-800/80 transition-all hover:border-primary/40">
+                    <button class="w-full px-6 py-4 flex justify-between items-center text-start">
+                        <span class="font-bold text-base md:text-lg" data-lang="q1_title">كيف يمكنني تثبيت التطبيق على الشاشة الذكية؟</span>
+                        <i class="fas fa-chevron-down faq-icon transition-transform duration-300 mr-2 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-500 font-medium text-sm">
+                        <p data-lang="q1_ans">يمكنك تحميل التطبيق بسهولة عن طريق فتح تطبيق Downloader على الشاشة وإدخال الكود المخصص والمباشر الخاص بنا لتحميل وتثبيت ملف الـ APK فوراً.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-lightBg/90 dark:bg-darkBg/90 rounded-2xl border border-gray-100 dark:border-gray-800/80 transition-all hover:border-primary/40">
+                    <button class="w-full px-6 py-4 flex justify-between items-center text-start">
+                        <span class="font-bold text-base md:text-lg" data-lang="q2_title">هل يتطلب التطبيق مشغل وسائط خارجي؟</span>
+                        <i class="fas fa-chevron-down faq-icon transition-transform duration-300 mr-2 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-500 font-medium text-sm">
+                        <p data-lang="q2_ans">لا، يحتوي تطبيق WCED LIVE على مشغل وسائط داخلي مدمج فائق الأداء يدعم كافة الجودات ومجهز بالكامل للتعامل مع مختلف سرعات الإنترنت بدون تقطيع.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="py-24 relative z-20 text-center">
+        <div class="container mx-auto px-4 max-w-2xl relative z-10">
+            <h2 class="text-3xl md:text-4xl font-black mb-8" data-lang="download_footer_title">احصل على نسختك الأصليّة الآن</h2>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openModal('mobile-modal')" class="btn-prime w-full sm:w-auto px-10 py-4 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-lg"><i class="fas fa-mobile-alt text-2xl"></i> <span data-lang="btn_mobile_version">نسخة الموبايل</span></button>
+                <button onclick="openModal('tv-modal')" class="bg-white/90 dark:bg-darkSurface/90 border-2 border-primary/40 text-primary hover:border-primary hover:bg-primary hover:text-white transition-all w-full sm:w-auto px-10 py-4 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-md"><i class="fas fa-tv text-2xl"></i> <span data-lang="btn_tv_version">نسخة الشاشات</span></button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white/80 dark:bg-[#07070a]/90 backdrop-blur-md pt-12 pb-8 border-t border-gray-100 dark:border-gray-900 text-center relative z-20">
+        <div class="container mx-auto px-4">
+            <div dir="ltr" class="font-sans text-xl font-black mb-4 flex justify-center items-center gap-1">
+                <span class="text-primary">WCED</span>
+                <span class="bg-primary text-white px-1.5 py-0.5 rounded text-xs"><i class="fas fa-play"></i></span>
+                <span class="text-gray-900 dark:text-white">LIVE</span>
+            </div>
+            <p class="text-gray-500 font-medium text-sm mb-6 max-w-md mx-auto" data-lang="footer_desc">منصتك المتكاملة لإدارة وبث قنوات التلفزيون والأندرويد بأداء فائق وتصميم تفاعلي فخم وحركي متطور.</p>
+            <div class="pt-6 border-t border-gray-100 dark:border-gray-900 text-gray-500 font-bold text-sm">
+                &copy; <span id="year"></span> <span data-lang="footer_rights">جميع الحقوق محفوظة لـ WCED LIVE.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مودال الموبايل -->
+    <div id="mobile-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-400 px-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModals()"></div>
+        <div class="bg-white dark:bg-darkSurface w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 transition-all duration-400 modal-content relative z-10 border border-gray-200 dark:border-gray-800">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-black text-primary" data-lang="modal_mobile_header">تحميل للموبايل</h3>
+                <button onclick="closeModals()" aria-label="إغلاق" class="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="flex flex-col gap-3">
+                <a href="https://github.com/hasb991-creator/wced-live/releases/download/1.4/WCEDLIVE_1.4.apk" download="WCEDLIVE_1.4.apk" class="bg-lightBg dark:bg-darkBg p-4 rounded-xl border border-gray-200 dark:border-gray-800 flex items-center justify-between hover:border-primary group transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl group-hover:scale-110 transition-transform"><i class="fas fa-download"></i></div>
+                        <div><span class="font-bold text-lg block group-hover:text-primary" data-lang="modal_direct_download">تحميل مباشر APK</span><span class="text-xs font-bold text-gray-500" data-lang="modal_direct_server">سيرفر مباشر فائق السرعة</span></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال التلفزيون -->
+    <div id="tv-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-400 px-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModals()"></div>
+        <div class="bg-white dark:bg-darkSurface w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 transition-all duration-400 modal-content relative z-10 border border-gray-200 dark:border-gray-800">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-black text-primary" data-lang="modal_tv_header">تحميل للشاشات</h3>
+                <button onclick="closeModals()" aria-label="إغلاق" class="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="flex flex-col gap-3">
+                <div class="bg-gradient-to-r from-red-500/10 to-red-600/10 p-5 rounded-2xl border border-red-500/20 text-center relative overflow-hidden group">
+                    <span class="font-bold text-lg text-primary mb-3 block relative z-10"><i class="fas fa-tv pr-1"></i> <span data-lang="modal_downloader_title">كود تطبيق Downloader</span></span>
+                    <button onclick="copyDownloaderCode()" class="w-full bg-white dark:bg-darkSurface border-2 border-red-500/30 p-3 rounded-xl text-3xl font-black tracking-widest font-sans text-gray-800 dark:text-white hover:bg-primary hover:text-white hover:border-primary transition-all focus:outline-none shadow-sm relative z-10" id="dCode">2078233</button>
+                    <p class="text-xs text-primary font-bold mt-3 relative z-10" data-lang="modal_downloader_copy">اضغط لنسخ الكود</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function safeGetStorage(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function safeSetStorage(key, value) {
+            try { localStorage.setItem(key, value); } catch (e) {}
+        }
+
+        const translations = {
+            ar: {
+                toast_success: "تم نسخ الكود بنجاح!", nav_home: "الرئيسية", nav_features: "المميزات", nav_devices: "الأجهزة المدعومة", nav_faq: "الأسئلة الشائعة",
+                btn_download_now: "حمل الآن", drawer_title: "القائمة", hero_badge: "تطبيق التلفزيون الذكي والأندرويد الأول 2026",
+                hero_title_html: 'عالم الرياضة والترفيه <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">بين يديك الآن!</span>',
+                hero_desc: "استمتع بتجربة بث تفاعلية سريعة ومصممة خصيصاً للشاشات الكبيرة والهواتف بأعلى ثبات واستقرار على خوادم فائقة السرعة.",
+                btn_mobile: "تنزيل للموبايل", btn_tv: "تنزيل للشاشة", features_title: "مميزات WCED LIVE", features_subtitle: "بنية برمجية متطورة تضمن لك أفضل أداء بث على الإطلاق",
+                feat1_title: "واجهة مخصصة للتلفاز", feat1_desc: "تنقل مرن وسلس بين القوائم والمجموعات تم تصميمه ليتوافق بالكامل مع أجهزة التحكم عن بعد للشاشات (Remote Control).",
+                feat2_title: "نظام المفضلة الذكي", feat2_desc: "أضف قنواتك ومصادرك المفضلة في قائمة مخصصة للوصول السريع إليها في أي وقت بضغطة زر واحدة بدون عناء البحث.",
+                feat3_title: "فلاتر وتقسيمات متطورة", feat3_desc: "تصفح القنوات والمحتوى عبر تصنيفات وفئات منظمة وسلسة تسهل عليك العثور على باقاتك الرياضية المفضّلة فوريًا.",
+                devices_title: "الأجهزة المدعومة", devices_subtitle: "نظامنا المتطور مجهز للعمل بكفاءة كاملة وثبات فائق على جميع الأنظمة التالية",
+                device_tv: "شاشات Android TV", device_box: "أجهزة TV Box", device_phone: "هواتف الأندرويد", faq_title: "الأسئلة الشائعة",
+                q1_title: "كيف يمكنني تثبيت التطبيق على الشاشة الذكية؟", q1_ans: "يمكنك تحميل التطبيق بسهولة عن طريق فتح تطبيق Downloader على الشاشة وإدخال الكود المخصص والمباشر الخاص بنا لتحميل وتثبيت ملف الـ APK فوراً.",
+                q2_title: "هل يتطلب التطبيق مشغل وسائط خارجي؟", q2_ans: "لا، يحتوي تطبيق WCED LIVE على مشغل وسائط داخلي مدمج فائق الأداء يدعم كافة الجودات ومجهز بالكامل للتعامل مع مختلف سرعات الإنترنت بدون تقطيع.",
+                download_footer_title: "احصل على نسختك الأصليّة الآن", btn_mobile_version: "نسخة الموبايل", btn_tv_version: "نسخة الشاشات",
+                footer_desc: "منصتك المتكاملة لإدارة وبث قنوات التلفزيون والأندرويد بأداء فائق وتصميم تفاعلي فخم وحركي متطور.", footer_rights: "جميع الحقوق محفوظة لـ WCED LIVE.",
+                modal_mobile_header: "تحميل للموبايل", modal_direct_download: "تحميل مباشر APK", modal_direct_server: "سيرفر مباشر فائق السرعة",
+                modal_tv_header: "تحميل للشاشات", modal_downloader_title: "كود تطبيق Downloader", modal_downloader_copy: "اضغط لنسخ الكود"
+            },
+            en: {
+                toast_success: "Code copied successfully!", nav_home: "Home", nav_features: "Features", nav_devices: "Devices", nav_faq: "FAQ",
+                btn_download_now: "Download Now", drawer_title: "Menu", hero_badge: "The #1 Smart TV & Android App 2026",
+                hero_title_html: 'World of Sports & Entertainment <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">In Your Hands Now!</span>',
+                hero_desc: "Enjoy a fast, interactive streaming experience tailored for big screens and phones, with top stability on high-speed servers.",
+                btn_mobile: "Download Mobile", btn_tv: "Download for TV", features_title: "WCED LIVE Features", features_subtitle: "Advanced software engine ensuring the best streaming performance ever",
+                feat1_title: "Tailored TV Interface", feat1_desc: "Fluid and smooth navigation between menus and groups, fully designed to be compatible with TV Remote Controls.",
+                feat2_title: "Smart Favorites System", feat2_desc: "Add your favorite channels and sources to a custom list for quick one-click access at any time.",
+                feat3_title: "Advanced Sorting Filters", feat3_desc: "Browse channels through clean, organized categories making it instant to find your favorite sports or entertainment packages.",
+                devices_title: "Supported Devices", devices_subtitle: "Our system is built to run with full efficiency and absolute stability on the following platforms",
+                device_tv: "Android TV Screens", device_box: "TV Boxes", device_phone: "Android Phones", faq_title: "Frequently Asked Questions",
+                q1_title: "How can I install the app on a Smart TV?", q1_ans: "You can easily download the app by launching the Downloader app on your TV and entering our direct code to download and install the APK instantly.",
+                q2_title: "Does the app require an external media player?", q2_ans: "No, WCED LIVE features an integrated high-performance media player that supports all stream qualities and internet speeds smoothly.",
+                download_footer_title: "Get Your Original Version Now", btn_mobile_version: "Mobile Version", btn_tv_version: "TV Version",
+                footer_desc: "Your comprehensive platform to stream and manage TV and Android channels with stellar performance and premium UI.", footer_rights: "All rights reserved to WCED LIVE.",
+                modal_mobile_header: "Download for Mobile", modal_direct_download: "Direct APK Download", modal_direct_server: "High-Speed Direct Server",
+                modal_tv_header: "Download for TV", modal_downloader_title: "Downloader App Code", modal_downloader_copy: "Click to copy code"
+            },
+            fr: {
+                toast_success: "Code copié avec succès!", nav_home: "Accueil", nav_features: "Fonctionnalités", nav_devices: "Appareils", nav_faq: "FAQ",
+                btn_download_now: "Télécharger", drawer_title: "Menu", hero_badge: "L'application #1 pour Smart TV & Android 2026",
+                hero_title_html: 'Le Monde du Sport et du Divertissement <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">Entre Vos Mains!</span>',
+                hero_desc: "Profitez d'une expérience de streaming rapide et interactive pour grands écrans et téléphones, avec une stabilité maximale sur serveurs ultra-rapides.",
+                btn_mobile: "Pour Mobile", btn_tv: "Pour Écran TV", features_title: "Caractéristiques de WCED LIVE", features_subtitle: "Un moteur logiciel avancé garantissant les meilleures performances de streaming",
+                feat1_title: "Interface TV Dédiée", feat1_desc: "Navigation fluide entre les menus et les groupes, entièrement optimisée pour les télécommandes de télévision.",
+                feat2_title: "Système de Favoris Intelligent", feat2_desc: "Ajoutez vos chaînes et sources préférées à une liste personnalisée pour un accès rapide en un seul clic.",
+                feat3_title: "Filtres de Tri Avancés", feat3_desc: "Parcourez les chaînes à travers des catégories claires et organisées pour trouver instantanément vos bouquets préférés.",
+                devices_title: "Appareils Supportés", devices_subtitle: "Notre système est conçu pour fonctionner avec une efficacité totale sur les plateformes suivantes",
+                device_tv: "Écrans Android TV", device_box: "Boîtiers TV Box", device_phone: "Téléphones Android", faq_title: "Questions Fréquentes",
+                q1_title: "Comment installer l'application sur une Smart TV?", q1_ans: "Téléchargez l'application en ouvrant l'application Downloader sur votre téléviseur et en saisissant notre code direct pour installer l'APK instantanément.",
+                q2_title: "L'application nécessite-t-elle un lecteur externe?", q2_ans: "Non, WCED LIVE intègre un lecteur multimédia haute performance prenant en charge toutes les qualités de flux sans coupure.",
+                download_footer_title: "Obtenez Votre Version Originale", btn_mobile_version: "Version Mobile", btn_tv_version: "Version Écran",
+                footer_desc: "Votre plateforme complète pour diffuser et gérer les chaînes de télévision et Android avec des performances de premier ordre.", footer_rights: "Tous droits réservés à WCED LIVE.",
+                modal_mobile_header: "Télécharger pour Mobile", modal_direct_download: "Téléchargement Direct APK", modal_direct_server: "Serveur Direct Ultra-Rapide",
+                modal_tv_header: "Télécharger pour Écran", modal_downloader_title: "Code de l'application Downloader", modal_downloader_copy: "Cliquez pour copier le code"
+            },
+            es: {
+                toast_success: "¡Código copiado con éxito!", nav_home: "Inicio", nav_features: "Características", nav_devices: "Dispositivos", nav_faq: "FAQ",
+                btn_download_now: "Descargar Ahora", drawer_title: "Menú", hero_badge: "La aplicación #1 para Smart TV y Android 2026",
+                hero_title_html: 'El Mundo del Deporte y el Entretenimiento <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">¡En Tus Manos Ahora!</span>',
+                hero_desc: "Disfruta de una experiencia de streaming rápida e interactiva adaptada para pantallas grandes y móviles, con la máxima estabilidad en servidores de alta velocidad.",
+                btn_mobile: "Para Móvil", btn_tv: "Para TV", features_title: "Características de WCED LIVE", features_subtitle: "Motor de software avanzado que garantiza el mejor rendimiento de transmisión",
+                feat1_title: "Interfaz Adaptada a TV", feat1_desc: "Navegación fluida y suave entre menús y grupos, totalmente diseñada para ser compatible con mandos a distancia de TV.",
+                feat2_title: "Sistema de Favoritos Inteligente", feat2_desc: "Añade tus canales y fuentes favoritos a una lista personalizada para un acceso rápido con un solo clic.",
+                feat3_title: "Filtros de Clasificación Avanzados", feat3_desc: "Explora los canales a través de categorías limpias y organizadas, facilitando la búsqueda instantánea de tus deportes favoritos.",
+                devices_title: "Dispositivos Soportados", devices_subtitle: "Nuestro sistema está creado para funcionar con total eficiencia y estabilidad en las siguientes plataformas",
+                device_tv: "Pantallas Android TV", device_box: "TV Boxes", device_phone: "Teléfonos Android", faq_title: "Preguntas Frecuentes",
+                q1_title: "¿Cómo puedo instalar la aplicación en una Smart TV?", q1_ans: "Puedes descargar la aplicación abriendo la app Downloader en tu televisor e introduciendo nuestro código directo para instalar el APK al instante.",
+                q2_title: "¿La aplicación requiere un reproductor externo?", q2_ans: "No, WCED LIVE incluye un reproductor multimedia integrado de alto rendimiento que soporta todas las calidades de transmisión sin cortes.",
+                download_footer_title: "Consigue Tu Versión Original Ahora", btn_mobile_version: "Versión Móvil", btn_tv_version: "Versión TV",
+                footer_desc: "Tu plataforma integral para transmitir y gestionar canales de TV y Android con un rendimiento estelar y una interfaz premium.", footer_rights: "Todos los derechos reservados a WCED LIVE.",
+                modal_mobile_header: "Descargar para Móvil", modal_direct_download: "Descarga Directa de APK", modal_direct_server: "Servidor Directo de Alta Velocidad",
+                modal_tv_header: "Descargar para TV", modal_downloader_title: "Código de la App Downloader", modal_downloader_copy: "Haz clic para copiar el código"
+            },
+            tr: {
+                toast_success: "Kod başarıyla kopyalandı!", nav_home: "Ana Sayfa", nav_features: "Özellikler", nav_devices: "Cihazlar", nav_faq: "SSS",
+                btn_download_now: "Şimdi İndir", drawer_title: "Menü", hero_badge: "#1 Smart TV & Android Uygulaması 2026",
+                hero_title_html: 'Spor ve Eğlence Dünyası <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-red-400">Şimdi Ellerinizde!</span>',
+                hero_desc: "Yüksek hızlı sunucularda maksimum kararlılıkla, büyük ekranlar ve telefonlar için özel tasarlanmış hızlı, etkileşimli yayın deneyiminin tadını çıkarın.",
+                btn_mobile: "Mobil İndir", btn_tv: "TV İçin İndir", features_title: "WCED LIVE Özellikleri", features_subtitle: "Şimdiye kadarki en iyi yayın performansını sağlayan gelişmiş yazılım motoru",
+                feat1_title: "TV Özel Arayüzü", feat1_desc: "Menüler ve gruplar arasında akıcı gezinme, TV uzaktan kumandalarıyla tam uyumlu olacak şekilde tasarlanmıştır.",
+                feat2_title: "Akıllı Favori Sistemi", feat2_desc: "Arama zahmetine girmeden, istediğiniz an tek tıkla hızlı erişim için favori kanallarınızı özel bir listeye ekleyin.",
+                feat3_title: "Gelişmiş Filtreleme", feat3_desc: "Kanallara temiz ve düzenli kategorilerle göz atarak favori spor veya eğlence paketlerinizi anında bulun.",
+                devices_title: "Desteklenen Cihazlar", devices_subtitle: "Sistemimiz, aşağıdaki platformlarda tam verimlilik ve mutlak kararlılıkla çalışacak şekilde üretilmiştir",
+                device_tv: "Android TV Ekranları", device_box: "TV Kutuları (Box)", device_phone: "Android Telefonlar", faq_title: "Sıkça Sorulan Sorular",
+                q1_title: "Uygulamayı Smart TV'ye nasıl kurabilirim?", q1_ans: "Televizyonunuzda Downloader uygulamasını açıp doğrudan kodumuzu girerek APK'yı anında indirip kurabilirsiniz.",
+                q2_title: "Uygulama harici bir oynatıcı gerektirir mi?", q2_ans: "Hayır, WCED LIVE, tüm yayın kalitelerini kesintisiz destekleyen entegre, yüksek performanslı bir medya oynatıcıya sahiptir.",
+                download_footer_title: "Orijinal Sürümü Şimdi Edinin", btn_mobile_version: "Mobil Sürüm", btn_tv_version: "TV Sürümü",
+                footer_desc: "Gelişmiş performans ve premium arayüz ile TV ve Android kanallarını yönetmek ve yayınlamak için eksiksiz platformunuz.", footer_rights: "WCED LIVE. Tüm hakları saklıdır.",
+                modal_mobile_header: "Mobil İçin İndir", modal_direct_download: "Doğrudan APK İndir", modal_direct_server: "Yüksek Hızlı Doğrudan Sunucu",
+                modal_tv_header: "TV İçin İndir", modal_downloader_title: "Downloader Uygulama Kodu", modal_downloader_copy: "Kodu kopyalamak için tıklayın"
+            }
+        };
+
+        const langSelect = document.getElementById('lang-select');
+
+        function applyLanguage(lang) {
+            const data = translations[lang];
+            if (!data) return;
+
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (data[key]) {
+                    element.innerText = data[key];
+                }
+            });
+
+            if (data.hero_title_html) {
+                document.getElementById('hero-title').innerHTML = data.hero_title_html;
+            }
+
+            if (lang === 'ar') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+                document.body.style.fontFamily = "'Tajawal', sans-serif";
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', lang);
+                document.body.style.fontFamily = "sans-serif";
+            }
+
+            safeSetStorage('selectedLang', lang);
+            langSelect.value = lang;
+        }
+
+        const savedLang = safeGetStorage('selectedLang') || 'ar';
+        applyLanguage(savedLang);
+
+        langSelect.addEventListener('change', (e) => {
+            applyLanguage(e.target.value);
+        });
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        const numberOfParticles = 75;
+
+        const mouse = { x: null, y: null, radius: 150 };
+        window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+        window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+        function setCanvasSize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        setCanvasSize();
+        window.addEventListener('resize', () => { setCanvasSize(); initParticles(); });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.hypot(dx, dy);
+                if (mouse.x !== null && distance < mouse.radius) {
+                    if (mouse.x < this.x && this.x < canvas.width - 10) this.x += 2;
+                    if (mouse.x > this.x && this.x > 10) this.x -= 2;
+                    if (mouse.y < this.y && this.y < canvas.height - 10) this.y += 2;
+                    if (mouse.y > this.y && this.y > 10) this.y -= 2;
+                }
+            }
+            draw() {
+                ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#e50914' : '#b30710';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) { particlesArray.push(new Particle()); }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        function connectParticles() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = Math.hypot(particlesArray[a].x - particlesArray[b].x, particlesArray[a].y - particlesArray[b].y);
+                    if (distance < 110) {
+                        opacityValue = 1 - (distance / 110);
+                        ctx.strokeStyle = document.documentElement.classList.contains('dark') ? `rgba(229, 9, 20, ${opacityValue * 0.18})` : `rgba(179, 7, 16, ${opacityValue * 0.08})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        animateParticles();
+
+        let preloaderHidden = false;
+        function hidePreloader() {
+            if (preloaderHidden) return;
+            preloaderHidden = true;
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => { preloader.style.visibility = 'hidden'; }, 700);
+        }
+        window.addEventListener('load', () => {
+            setTimeout(hidePreloader, 400);
+        });
+        setTimeout(hidePreloader, 2500);
+
+        const themeBtn = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+        if (safeGetStorage('theme') === 'light') {
+            htmlEl.classList.remove('dark');
+            themeBtn.innerHTML = '<i class="fas fa-sun text-red-500"></i>';
+        }
+        themeBtn.onclick = () => {
+            htmlEl.classList.toggle('dark');
+            safeSetStorage('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            themeBtn.innerHTML = htmlEl.classList.contains('dark') ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun text-red-500"></i>';
+        };
+
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            }
+
+            const header = document.getElementById('main-header');
+            const wrap = document.getElementById('header-wrapper');
+            if (window.scrollY > 30) {
+                wrap.classList.add('px-4', 'md:px-6', 'pt-4');
+                header.classList.add('max-w-5xl', 'rounded-2xl', 'scrolled');
+                header.classList.remove('w-full');
+            } else {
+                wrap.classList.remove('px-4', 'md:px-6', 'pt-4');
+                header.classList.remove('max-w-5xl', 'rounded-2xl', 'scrolled');
+                header.classList.add('w-full');
+            }
+        });
+        scrollTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const overlay = document.getElementById('page-overlay');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMobileDrawerBtn = document.getElementById('close-mobile-drawer');
+
+        function openMobileDrawer() { mobileDrawer.classList.add('active'); overlay.classList.add('active'); }
+        function closeMobileDrawer() { mobileDrawer.classList.remove('active'); overlay.classList.remove('active'); }
+
+        mobileMenuBtn.onclick = openMobileDrawer;
+        closeMobileDrawerBtn.onclick = closeMobileDrawer;
+        overlay.onclick = () => { closeMobileDrawer(); closeModals(); };
+        document.querySelectorAll('#mobile-drawer a').forEach(link => link.addEventListener('click', closeMobileDrawer));
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => modal.querySelector('.modal-content').classList.remove('scale-95'), 10);
+        }
+        function closeModals() {
+            document.querySelectorAll('[id$="-modal"]').forEach(modal => {
+                modal.querySelector('.modal-content').classList.add('scale-95');
+                setTimeout(() => modal.classList.add('opacity-0', 'pointer-events-none'), 400);
+            });
+        }
+
+        function showCopyToast() {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+            closeModals();
+        }
+
+        window.copyDownloaderCode = function() {
+            const code = document.getElementById('dCode').innerText.trim();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(showCopyToast).catch(() => {
+                    fallbackCopyText(code);
+                });
+            } else {
+                fallbackCopyText(code);
+            }
+        };
+
+        function fallbackCopyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(textarea);
+            showCopyToast();
+        }
+
+        document.querySelectorAll('.faq-item button').forEach(btn => {
+            btn.onclick = () => {
+                const parent = btn.parentElement;
+                const isActive = parent.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) parent.classList.add('active');
+            };
+        });
+
+        document.getElementById('year').innerText = new Date().getFullYear();
+    </script>
+</body>
+</html>
