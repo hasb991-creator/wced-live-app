@@ -119,6 +119,11 @@
                     </ul>
                 </nav>
                 <div class="flex items-center gap-2 relative z-[65]">
+                    <div class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/25 text-xs font-bold text-primary" title="عدد التحميلات">
+                        <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span>
+                        <i class="fas fa-download text-[11px]"></i>
+                        <span class="download-count-value font-sans font-black tabular-nums transition-transform duration-300">0</span>
+                    </div>
                     <div class="relative inline-block text-right">
                         <select id="lang-select" aria-label="اختر اللغة" class="bg-gray-200/60 dark:bg-darkSurface/80 text-gray-900 dark:text-white font-bold text-xs rounded-xl px-2.5 py-2 border border-gray-300 dark:border-gray-800 cursor-pointer focus:outline-none hover:border-primary transition-all">
                             <option value="ar">العربية 🇸🇦</option>
@@ -156,9 +161,17 @@
     <section id="home" class="min-h-screen flex items-center justify-center pt-32 pb-12 relative z-10 overflow-hidden">
         <div class="container mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div class="text-center lg:text-start relative z-10">
-                <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-primary/10 text-primary font-bold mb-6 text-xs border border-primary/25 backdrop-blur-sm">
-                    <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span>
-                    <span data-lang="hero_badge">تطبيق التلفزيون الذكي والأندرويد الأول 2026</span>
+                <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
+                    <div class="inline-flex items-center gap-2.5 py-2 px-4 rounded-full bg-white/90 dark:bg-darkSurface/90 border border-primary/40 shadow-[0_0_20px_rgba(0,229,255,0.18)] backdrop-blur-md">
+                        <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span></span>
+                        <i class="fas fa-download text-primary text-xs"></i>
+                        <span class="text-xs font-bold text-gray-700 dark:text-gray-200" data-lang="downloads_label">عدد التحميلات من الموقع:</span>
+                        <span id="download-count" class="download-count-value text-sm md:text-base font-black text-primary font-sans tabular-nums inline-block transition-transform duration-300">0</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-primary/10 text-primary font-bold text-xs border border-primary/25 backdrop-blur-sm">
+                        <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span>
+                        <span data-lang="hero_badge">تطبيق التلفزيون الذكي والأندرويد الأول 2026</span>
+                    </div>
                 </div>
                 <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight" id="hero-title">عالم الرياضة والترفيه <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-400 to-sky-300">بين يديك الآن!</span></h1>
                 <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 mb-8 font-medium max-w-md mx-auto lg:mx-0 leading-relaxed" data-lang="hero_desc">استمتع بتجربة بث تفاعلية سريعة ومصممة خصيصاً للشاشات الكبيرة والهواتف بأعلى ثبات واستقرار على خوادم فائقة السرعة.</p>
@@ -295,7 +308,7 @@
                 <button onclick="closeModals()" aria-label="إغلاق" class="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-black"><i class="fas fa-times"></i></button>
             </div>
             <div class="flex flex-col gap-3">
-                <a href="downloads/WCEDLIVE.apk" download="WCEDLIVE.apk" class="bg-lightBg dark:bg-darkBg p-4 rounded-xl border border-gray-200 dark:border-gray-800 flex items-center justify-between hover:border-primary group transition-all">
+                <a href="downloads/WCEDLIVE.apk" download="WCEDLIVE.apk" onclick="recordDownload('mobile')" class="bg-lightBg dark:bg-darkBg p-4 rounded-xl border border-gray-200 dark:border-gray-800 flex items-center justify-between hover:border-primary group transition-all">
                     <div class="flex items-center gap-3">
                         <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl group-hover:scale-110 transition-transform"><i class="fas fa-download"></i></div>
                         <div><span class="font-bold text-lg block group-hover:text-primary" data-lang="modal_direct_download">تحميل مباشر APK</span><span class="text-xs font-bold text-gray-500" data-lang="modal_direct_server">سيرفر مباشر فائق السرعة</span></div>
@@ -348,7 +361,8 @@
                 download_footer_title: "احصل على نسختك الأصليّة الآن", btn_mobile_version: "نسخة الموبايل", btn_tv_version: "نسخة الشاشات",
                 footer_desc: "منصتك المتكاملة لإدارة وبث قنوات التلفزيون والأندرويد بأداء فائق وتصميم تفاعلي فخم وحركي متطور.", footer_rights: "جميع الحقوق محفوظة لـ WCED LIVE.",
                 modal_mobile_header: "تحميل للموبايل", modal_direct_download: "تحميل مباشر APK", modal_direct_server: "سيرفر مباشر فائق السرعة",
-                modal_tv_header: "تحميل للشاشات", modal_downloader_title: "كود تطبيق Downloader", modal_downloader_copy: "اضغط لنسخ الكود"
+                modal_tv_header: "تحميل للشاشات", modal_downloader_title: "كود تطبيق Downloader", modal_downloader_copy: "اضغط لنسخ الكود",
+                downloads_label: "عدد التحميلات من الموقع:"
             },
             en: {
                 toast_success: "Code copied successfully!", nav_home: "Home", nav_features: "Features", nav_devices: "Devices", nav_faq: "FAQ",
@@ -366,7 +380,8 @@
                 download_footer_title: "Get Your Original Version Now", btn_mobile_version: "Mobile Version", btn_tv_version: "TV Version",
                 footer_desc: "Your comprehensive platform to stream and manage TV and Android channels with stellar performance and premium UI.", footer_rights: "All rights reserved to WCED LIVE.",
                 modal_mobile_header: "Download for Mobile", modal_direct_download: "Direct APK Download", modal_direct_server: "High-Speed Direct Server",
-                modal_tv_header: "Download for TV", modal_downloader_title: "Downloader App Code", modal_downloader_copy: "Click to copy code"
+                modal_tv_header: "Download for TV", modal_downloader_title: "Downloader App Code", modal_downloader_copy: "Click to copy code",
+                downloads_label: "Website Downloads:"
             },
             fr: {
                 toast_success: "Code copié avec succès!", nav_home: "Accueil", nav_features: "Fonctionnalités", nav_devices: "Appareils", nav_faq: "FAQ",
@@ -384,7 +399,8 @@
                 download_footer_title: "Obtenez Votre Version Originale", btn_mobile_version: "Version Mobile", btn_tv_version: "Version Écran",
                 footer_desc: "Votre plateforme complète pour diffuser et gérer les chaînes de télévision et Android avec des performances de premier ordre.", footer_rights: "Tous droits réservés à WCED LIVE.",
                 modal_mobile_header: "Télécharger pour Mobile", modal_direct_download: "Téléchargement Direct APK", modal_direct_server: "Serveur Direct Ultra-Rapide",
-                modal_tv_header: "Télécharger pour Écran", modal_downloader_title: "Code de l'application Downloader", modal_downloader_copy: "Cliquez pour copier le code"
+                modal_tv_header: "Télécharger pour Écran", modal_downloader_title: "Code de l'application Downloader", modal_downloader_copy: "Cliquez pour copier le code",
+                downloads_label: "Téléchargements:"
             },
             es: {
                 toast_success: "¡Código copiado con éxito!", nav_home: "Inicio", nav_features: "Características", nav_devices: "Dispositivos", nav_faq: "FAQ",
@@ -402,7 +418,8 @@
                 download_footer_title: "Consigue Tu Versión Original Ahora", btn_mobile_version: "Versión Móvil", btn_tv_version: "Versión TV",
                 footer_desc: "Tu plataforma integral para transmitir y gestionar canales de TV y Android con un rendimiento estelar y una interfaz premium.", footer_rights: "Todos los derechos reservados a WCED LIVE.",
                 modal_mobile_header: "Descargar para Móvil", modal_direct_download: "Descarga Directa de APK", modal_direct_server: "Servidor Directo de Alta Velocidad",
-                modal_tv_header: "Descargar para TV", modal_downloader_title: "Código de la App Downloader", modal_downloader_copy: "Haz clic para copiar el código"
+                modal_tv_header: "Descargar para TV", modal_downloader_title: "Código de la App Downloader", modal_downloader_copy: "Haz clic para copiar el código",
+                downloads_label: "Descargas del sitio:"
             },
             tr: {
                 toast_success: "Kod başarıyla kopyalandı!", nav_home: "Ana Sayfa", nav_features: "Özellikler", nav_devices: "Cihazlar", nav_faq: "SSS",
@@ -420,7 +437,8 @@
                 download_footer_title: "Orijinal Sürümü Şimdi Edinin", btn_mobile_version: "Mobil Sürüm", btn_tv_version: "TV Sürümü",
                 footer_desc: "Gelişmiş performans ve premium arayüz ile TV ve Android kanallarını yönetmek ve yayınlamak için eksiksiz platformunuz.", footer_rights: "WCED LIVE. Tüm hakları saklıdır.",
                 modal_mobile_header: "Mobil İçin İndir", modal_direct_download: "Doğrudan APK İndir", modal_direct_server: "Yüksek Hızlı Doğrudan Sunucu",
-                modal_tv_header: "TV İçin İndir", modal_downloader_title: "Downloader Uygulama Kodu", modal_downloader_copy: "Kodu kopyalamak için tıklayın"
+                modal_tv_header: "TV İçin İndir", modal_downloader_title: "Downloader Uygulama Kodu", modal_downloader_copy: "Kodu kopyalamak için tıklayın",
+                downloads_label: "Site İndirmeleri:"
             }
         };
 
@@ -622,6 +640,7 @@
         }
 
         window.copyDownloaderCode = function() {
+            recordDownload('tv');
             const code = document.getElementById('dCode').innerText.trim();
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(code).then(showCopyToast).catch(() => {
@@ -631,6 +650,74 @@
                 fallbackCopyText(code);
             }
         };
+
+        const COUNTER_NAMESPACE = 'wced-downloader-nl0-net';
+        const COUNTER_KEY = 'app-downloads';
+        const COUNTER_GET_URL = `https://abacus.jasoncameron.dev/get/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
+        const COUNTER_HIT_URL = `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
+        let currentDownloadCount = parseInt(safeGetStorage('wced_dl_cache') || '0', 10) || 0;
+
+        function formatCount(num) {
+            return Number(num || 0).toLocaleString('en-US');
+        }
+
+        function renderDownloadCount(targetValue, pulse = false) {
+            const val = Math.max(0, parseInt(targetValue, 10) || 0);
+            currentDownloadCount = val;
+            safeSetStorage('wced_dl_cache', String(val));
+            document.querySelectorAll('.download-count-value').forEach(el => {
+                el.innerText = formatCount(val);
+                if (pulse) {
+                    el.classList.add('scale-125');
+                    setTimeout(() => el.classList.remove('scale-125'), 350);
+                }
+            });
+        }
+
+        async function fetchDownloadCount() {
+            try {
+                const res = await fetch(COUNTER_GET_URL, { cache: 'no-store' });
+                if (res.status === 404) {
+                    renderDownloadCount(0);
+                    return;
+                }
+                if (!res.ok) return;
+                const data = await res.json();
+                if (typeof data.value === 'number') {
+                    renderDownloadCount(data.value);
+                }
+            } catch (e) {
+                renderDownloadCount(currentDownloadCount);
+            }
+        }
+
+        window.recordDownload = async function(source) {
+            const cooldownKey = `wced_dl_ts_${source}`;
+            const lastTs = parseInt(safeGetStorage(cooldownKey) || '0', 10) || 0;
+            const now = Date.now();
+            if (now - lastTs < 300000) {
+                return;
+            }
+            safeSetStorage(cooldownKey, String(now));
+            renderDownloadCount(currentDownloadCount + 1, true);
+            try {
+                const res = await fetch(COUNTER_HIT_URL, { cache: 'no-store', keepalive: true });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (typeof data.value === 'number') {
+                        renderDownloadCount(data.value, true);
+                    }
+                }
+            } catch (e) {}
+        };
+
+        renderDownloadCount(currentDownloadCount);
+        fetchDownloadCount();
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                fetchDownloadCount();
+            }
+        });
 
         function fallbackCopyText(text) {
             const textarea = document.createElement('textarea');
